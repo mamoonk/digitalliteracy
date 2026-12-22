@@ -178,7 +178,7 @@ function FileExplorer({ windowId, sim, mode, exerciseId, onOpenFolder, onCreateF
         <button className={`files-place ${currentFolder === 'documents' ? 'active' : ''} ${isHighlighted(exerciseId, sim, 'nav-documents') ? 'highlighted' : ''}`} onClick={() => onOpenFolder('documents')} onDragOver={(e)=>e.preventDefault()} onDrop={()=>onDropOnFolder('documents')}>{isGoogle ? 'ðŸ“„ My files / Documents' : 'ðŸ“ Documents'}</button>
         <button className={`files-place ${currentFolder === 'downloads' ? 'active' : ''} ${isHighlighted(exerciseId, sim, 'nav-downloads') ? 'highlighted' : ''}`} onClick={() => onOpenFolder('downloads')} onDragOver={(e)=>e.preventDefault()} onDrop={()=>onDropOnFolder('downloads')}>{isGoogle ? 'â¬‡ï¸ Downloads' : 'â¬‡ï¸ Downloads'}</button>
         {jobSearch && <button className={`files-place ${currentFolder === jobSearch.id ? 'active' : ''}`} onClick={() => onOpenFolder(jobSearch.id)} onDragOver={(e)=>e.preventDefault()} onDrop={()=>onDropOnFolder(jobSearch.id)}>ðŸ“ Job Search</button>}
-        <div className="muted small" style={{padding:'0.75rem 0.5rem'}}>{isGoogle ? 'Shared drives Â· Recent Â· Starred' : 'Desktop Â· This PC Â· OneDrive'}</div>
+        <div className="muted small" style={{padding:'0.75rem 0.5rem'}}>{isGoogle ? 'Shared drives · Recent · Starred' : 'Desktop · This PC · OneDrive'}</div>
       </div>
       <div className="files-main">
         <div className="files-toolbar">
@@ -285,7 +285,7 @@ function EmailApp({ sim, onChange, onSend }: { sim: SimState; onChange:(patch: P
             {selected ? <>
               <div className="reading-pane-head">
                 <h3>{selected.subject || '(no subject)'}</h3>
-                <div className="muted small">{selected.folder==='sent' ? `To: ${selected.to}` : `From: ${selected.from || selected.to}`} {selected.attachment ? `â€¢ ðŸ“Ž ${selected.attachment}` : ''}</div>
+                <div className="muted small">{selected.folder==='sent' ? `To: ${selected.to}` : `From: ${selected.from || selected.to}`} {selected.attachment ? `• ðŸ“Ž ${selected.attachment}` : ''}</div>
               </div>
               <div className="reading-pane-body"><p>{selected.body}</p></div>
               <div className="actions"><button className="btn btn-secondary btn-small" onClick={()=>onChange({emailComposeOpen:true, emailTo: selected.folder==='sent'?selected.to:(selected.from||''), emailSubject:`Re: ${selected.subject}`, emailBody:'', emailAttachment:''})}>Reply</button></div>
@@ -321,7 +321,7 @@ function WriterApp({ sim, onChange, onSave }: { sim: SimState; onChange:(patch:P
           <button className={`btn btn-secondary btn-small ${sim.writerUnderline?'active-toggle':''}`} onClick={()=>onChange({writerUnderline:!sim.writerUnderline})}><u>U</u></button>
           <button className={`btn btn-secondary btn-small ${sim.writerAlign==='left'?'active-toggle':''}`} onClick={()=>onChange({writerAlign:'left'})}>Left</button>
           <button className={`btn btn-secondary btn-small ${sim.writerAlign==='center'?'active-toggle':''}`} onClick={()=>onChange({writerAlign:'center'})}>Center</button>
-          <button className={`btn btn-secondary btn-small ${sim.writerBullets?'active-toggle':''}`} onClick={()=>onChange({writerBullets:!sim.writerBullets, writerText: sim.writerBullets ? sim.writerText : (sim.writerText ? sim.writerText : 'â€¢ First item\nâ€¢ Second item')})}>â€¢ List</button>
+          <button className={`btn btn-secondary btn-small ${sim.writerBullets?'active-toggle':''}`} onClick={()=>onChange({writerBullets:!sim.writerBullets, writerText: sim.writerBullets ? sim.writerText : (sim.writerText ? sim.writerText : '• First item\n• Second item')})}>• List</button>
           <button className="btn btn-secondary btn-small" onClick={()=>onChange({writerText:'', writerSaved:false, status:'Document cleared.'})}>Clear</button>
           <button className="btn btn-secondary btn-small" onClick={()=>onChange({showWriterSave:true})}>Save</button>
           <span className="muted small">{isG ? (sim.writerSaved ? 'All changes saved' : 'Unsaved changes') : (sim.writerSaved ? 'Saved' : 'Not saved')}</span>
@@ -409,7 +409,7 @@ function CalendarApp({ sim, onChange, onAdd }: { sim: SimState; onChange:(patch:
         <div className="calendar-events">
           <h3>Events</h3>
           {sim.calEvents.length === 0 && <p className="muted">No events yet.</p>}
-          {sim.calEvents.map(ev => <div key={ev.id} className="calendar-event"><strong>{ev.title}</strong><div className="muted small">{ev.date} {ev.time} {ev.reminder ? 'â€¢ Reminder on' : ''}</div></div>)}
+          {sim.calEvents.map(ev => <div key={ev.id} className="calendar-event"><strong>{ev.title}</strong><div className="muted small">{ev.date} {ev.time} {ev.reminder ? '• Reminder on' : ''}</div></div>)}
         </div>
       </div>
     </div>

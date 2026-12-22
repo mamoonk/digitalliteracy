@@ -68,7 +68,7 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
         <section className="card">
           <div className="section-header"><div><p className="eyebrow">Next up</p><h2>{nextLesson.title}</h2></div><span className="pill">{nextLesson.moduleTitle.replace(/^Module \d+: /, '')}</span></div>
           <p>{nextLesson.objective}</p>
-          <p className="muted">About {nextLesson.minutes} minutes Â· Go at your own pace</p>
+          <p className="muted">About {nextLesson.minutes} minutes · Go at your own pace</p>
           <button className="btn btn-primary" onClick={() => onOpenLesson(nextLesson.id)}>{getLessonProgress(state, nextLesson.id).status === 'not_started' ? 'Start lesson' : 'Resume lesson'}</button>
         </section>
 
@@ -109,7 +109,7 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
                           <span className={`status-dot status-${lp.status}`} aria-hidden="true" />
                           <div>
                             <span className="lesson-title">{lesson.title}</span>
-                            <span className="lesson-meta">{lesson.minutes} min Â· {lessonStatusLabel(lp.status)}</span>
+                            <span className="lesson-meta">{lesson.minutes} min · {lessonStatusLabel(lp.status)}</span>
                           </div>
                         </div>
                         <button className="btn btn-secondary btn-small" onClick={() => onOpenLesson(lessonId)}>
