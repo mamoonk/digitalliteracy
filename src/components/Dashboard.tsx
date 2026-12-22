@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { lessons, modules } from '../data/lessons';
 import { competencyLabel, getLessonProgress, lessonStatusLabel } from '../lib/storage';
+import { buildProgressReport, downloadText, toCsv } from '../lib/report';
+import { track } from '../lib/analytics';
 import type { AppState, UserSettings } from '../types';
 
 interface Props {
@@ -66,7 +68,7 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
         <section className="card">
           <div className="section-header"><div><p className="eyebrow">Next up</p><h2>{nextLesson.title}</h2></div><span className="pill">{nextLesson.moduleTitle.replace(/^Module \d+: /, '')}</span></div>
           <p>{nextLesson.objective}</p>
-          <p className="muted">About {nextLesson.minutes} minutes · Go at your own pace</p>
+          <p className="muted">About {nextLesson.minutes} minutes Â· Go at your own pace</p>
           <button className="btn btn-primary" onClick={() => onOpenLesson(nextLesson.id)}>{getLessonProgress(state, nextLesson.id).status === 'not_started' ? 'Start lesson' : 'Resume lesson'}</button>
         </section>
 
@@ -107,7 +109,7 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
                           <span className={`status-dot status-${lp.status}`} aria-hidden="true" />
                           <div>
                             <span className="lesson-title">{lesson.title}</span>
-                            <span className="lesson-meta">{lesson.minutes} min · {lessonStatusLabel(lp.status)}</span>
+                            <span className="lesson-meta">{lesson.minutes} min Â· {lessonStatusLabel(lp.status)}</span>
                           </div>
                         </div>
                         <button className="btn btn-secondary btn-small" onClick={() => onOpenLesson(lessonId)}>
@@ -143,10 +145,15 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
           <label className="toggle-row"><input type="checkbox" checked={state.settings.reducedMotion} onChange={(e) => onUpdateSettings({ ...state.settings, reducedMotion: e.target.checked })} /><span><strong>Reduce motion</strong><span className="toggle-desc">Use fewer animations.</span></span></label>
         </div>
         <div className="danger-zone">
-          <button className="btn btn-danger" onClick={onReset}>Reset progress</button>
-          <span className="muted small">This clears your saved progress on this device.</span>
+          <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap'}}>
+            <button className="btn btn-secondary" onClick={() => { const r = buildProgressReport(state); downloadText('digital-foundations-progress.json', JSON.stringify(r, null, 2)); track('export_json'); }}>Export progress (JSON)</button>
+            <button className="btn btn-secondary" onClick={() => { const r = buildProgressReport(state); downloadText('digital-foundations-progress.csv', toCsv(r), 'text/csv'); track('export_csv'); }}>Export report (CSV)</button>
+            <button className="btn btn-danger" onClick={onReset}>Reset progress</button>
+          </div>
+          <span className="muted small">Exports create a local progress report for you or an instructor/admin. Reset clears saved progress on this device.</span>
         </div>
       </section>
     </div>
   );
 }
+

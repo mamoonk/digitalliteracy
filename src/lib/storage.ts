@@ -95,3 +95,31 @@ export function competencyLabel(level: CompetencyProgress['level']): string {
       return 'Independent';
   }
 }
+
+export function setLessonStatus(state: AppState, lessonId: string, status: LessonProgress['status']): AppState {
+  const prev = getLessonProgress(state, lessonId);
+  return {
+    ...state,
+    progress: {
+      ...state.progress,
+      lastLessonId: lessonId,
+      lessons: {
+        ...state.progress.lessons,
+        [lessonId]: { ...prev, status, currentStep: prev.currentStep || 0 },
+      },
+    },
+  };
+}
+
+export function updateCompetency(state: AppState, id: string, name: string, level: CompetencyProgress['level']): AppState {
+  const rank = { not_started: 0, introduced: 1, guided: 2, independent: 3 } as const;
+  const prev = state.progress.competencies[id] || { id, name, level: 'not_started' as const };
+  const nextLevel = rank[level] < rank[prev.level] ? prev.level : level;
+  return {
+    ...state,
+    progress: {
+      ...state.progress,
+      competencies: { ...state.progress.competencies, [id]: { id, name, level: nextLevel } },
+    },
+  };
+}

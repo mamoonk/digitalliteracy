@@ -62,6 +62,22 @@ export const lessons: Lesson[] = [
     ],
   },
   {
+    id: 'l5b-move',
+    moduleId: 'm2',
+    moduleTitle: 'Module 2: Files and Folders',
+    title: 'Move a file into a folder',
+    minutes: 5,
+    objective: 'Move a file into the right folder to stay organized.',
+    competencyId: 'c-folders',
+    competencyName: 'Files and folders',
+    steps: [
+      { type: 'explain', id: 'l5b-s1', title: 'Why move files?', body: 'Sometimes a file is saved in the wrong place. You can move it into the correct folder.', bullets: ['Keep related files together (for example, all job files in "Job Search").', 'You can drag and drop files, or use a Move action.', 'After moving, check the destination folder to confirm.'], visual: 'files' },
+      { type: 'demo', id: 'l5b-d1', title: 'See how it works', body: 'You will move "My Resume" into the "Job Search" folder.', visual: 'save-file' },
+      { type: 'practice', id: 'l5b-p1', title: 'Guided practice: Move a file', instruction: 'Make sure "Job Search" folder exists in Documents and "My Resume" is in Documents. Then move "My Resume" into "Job Search" (drag it onto the folder, or select it and use Move).', exerciseId: 'move-file', mode: 'guided', successMessage: 'You moved a file into the right folder.' },
+      { type: 'quiz', id: 'l5b-q1', title: 'Quick check', question: 'Why is moving files into folders helpful?', options: ['It keeps related files organized and easier to find', 'It deletes the file', 'It sends the file by email', 'It turns off the computer'], answerIndex: 0, explanation: 'Organizing files saves time and prevents confusion.' },
+    ],
+  },
+  {
     id: 'l6-save-document', moduleId: 'm2', moduleTitle: 'Module 2: Files and Folders', title: 'Save a document', minutes: 7,
     objective: 'Type a short note and save it with a clear name in the right folder.',
     competencyId: 'c-save', competencyName: 'Saving documents',
