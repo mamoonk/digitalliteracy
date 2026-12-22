@@ -31,7 +31,7 @@ Learners practice inside a **safe simulated computer** (no real accounts, no rea
 ## 🎯 Key features
 
 - 🧭 **Friendly onboarding** — goal selection, accessibility setup, personalized learning plan
-- 📚 **10 modules / 14 lessons** — from computer basics to real-world digital tasks
+- 📚 **10 modules / 15 lessons** — from computer basics to real-world digital tasks
 - 🖱️ **Interactive desktop simulator** — practice windows, files, browser, email, docs, spreadsheets, calendar, and slides
 - 🪟 **Microsoft / Google style toggle** — switch familiar UI styles (Word/Docs, Excel/Sheets, Outlook/Gmail, Drive/File Explorer, Calendar, Slides)
 - ✅ **State-based practice validation** — exercises complete when the learner does the right action
@@ -39,6 +39,9 @@ Learners practice inside a **safe simulated computer** (no real accounts, no rea
 - ♿ **Accessibility controls** — text size, high contrast, reduced motion
 - 📊 **Progress tracking** — saved locally in the browser (`localStorage`)
 - 🧠 **Skills check / placement quiz** — find the right starting point
+- 📤 **Progress export (JSON/CSV)** — local report for learners/instructors/admins
+- 🤖 **Tutor architecture** — rule-based by default, optional API via `VITE_TUTOR_API`
+- 🧪 **Automated tests + CI** — Vitest tests and GitHub Actions build/deploy workflow
 - 📖 **Plain-language glossary** — simple definitions for common tech terms
 - 🏅 **Printable certificate** — celebrate progress (print/save as PDF via browser)
 - 🔒 **Privacy-safe by design** — no backend, no account required, no real credentials collected
