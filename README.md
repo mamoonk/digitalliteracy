@@ -106,6 +106,23 @@ npm run dev
 
 Then open the local URL shown in your terminal (usually `http://localhost:5173`).
 
+### Windows one-click launcher
+
+Double-click **`start-digital-foundations.bat`** in the project folder, or use the **`Digital Foundations`** shortcut on your Desktop.
+
+The batch file:
+- Creates/updates the `Digital Foundations.lnk` Desktop shortcut automatically
+- Installs dependencies with `npm install` if `node_modules` is missing
+- Starts the dev server and opens the app in your browser (`http://localhost:5173`)
+
+Options: `--shortcut-only` (only create/update the shortcut), `--no-shortcut` (skip shortcut creation), `--help`.
+
+To create just the Desktop shortcut without starting the app:
+
+```bat
+start-digital-foundations.bat --shortcut-only
+```
+
 ### Build for production
 
 ```bash
