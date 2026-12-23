@@ -7,7 +7,7 @@ import { Glossary } from './components/Glossary';
 import { Assessment } from './components/Assessment';
 import { Certificate } from './components/Certificate';
 import { getLesson, getNextLessonId, lessons } from './data/lessons';
-import { defaultState, getLessonProgress, loadState, saveState } from './lib/storage';
+import { getLessonProgress, loadState, resetAllLocalData, saveState } from './lib/storage';
 import type { AppState, CompetencyLevel, Lesson, View } from './types';
 
 function applySettingsToDocument(state: AppState) {
@@ -80,10 +80,12 @@ export default function App() {
     window.setTimeout(() => setNotice(null), 3500);
   }
 
-  function resetProgress() {
-    if (!window.confirm('Reset all progress and settings? This cannot be undone.')) return;
-    setState(defaultState());
+  function resetEverything() {
+    if (!window.confirm('Reset EVERYTHING? This clears all lesson progress, settings, onboarding, and saved local reports on this device. This cannot be undone.')) return;
+    const fresh = resetAllLocalData();
+    setState(fresh);
     setActiveLessonId(null);
+    setNotice(null);
     setView('onboarding');
   }
 
@@ -120,7 +122,7 @@ export default function App() {
         )}
 
         {view === 'dashboard' && (
-          <Dashboard state={state} nextLessonId={nextLessonId} onOpenLesson={openLesson} onUpdateSettings={(settings) => updateState((prev) => ({ ...prev, settings }))} onReset={resetProgress} onOpenCertificate={() => setView('certificate')} onOpenGlossary={() => setView('glossary')} onOpenAssessment={() => setView('assessment')} />
+          <Dashboard state={state} nextLessonId={nextLessonId} onOpenLesson={openLesson} onUpdateSettings={(settings) => updateState((prev) => ({ ...prev, settings }))} onReset={resetEverything} onOpenCertificate={() => setView('certificate')} onOpenGlossary={() => setView('glossary')} onOpenAssessment={() => setView('assessment')} />
         )}
 
         {view === 'lesson' && activeLesson && (
@@ -135,7 +137,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <p>Digital Foundations · Practice safely here before trying on a real computer. · <button className="link-btn" onClick={() => setView('glossary')}>Glossary</button> · <button className="link-btn" onClick={resetProgress}>Reset progress</button></p>
+        <p>Digital Foundations · Practice safely here before trying on a real computer. · <button className="link-btn" onClick={() => setView('glossary')}>Glossary</button> · <button className="link-btn" onClick={resetEverything}>Reset everything</button></p>
       </footer>
     </div>
   );

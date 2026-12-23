@@ -59,6 +59,23 @@ export function saveState(state: AppState) {
   localStorage.setItem(KEY, JSON.stringify(state));
 }
 
+/** Remove every app-owned localStorage entry and return a fresh state. */
+export function resetAllLocalData(): AppState {
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && (key === KEY || key.startsWith('digital-foundations-') || key.startsWith('df-'))) {
+        keys.push(key);
+      }
+    }
+    for (const key of keys) localStorage.removeItem(key);
+  } catch {
+    // Storage may be unavailable (private mode); in-memory reset still applies.
+  }
+  return defaultState();
+}
+
 export function getLessonProgress(state: AppState, lessonId: string): LessonProgress {
   return (
     state.progress.lessons[lessonId] || {

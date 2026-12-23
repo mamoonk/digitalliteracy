@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultState, getLessonProgress, setLessonStatus, updateCompetency } from '../lib/storage'
+import { defaultState, getLessonProgress, resetAllLocalData, saveState, setLessonStatus, updateCompetency } from '../lib/storage'
 
 describe('storage/progress', () => {
   it('creates default state', () => {
@@ -23,5 +23,23 @@ describe('storage/progress', () => {
     expect(s.progress.competencies.c1.level).toBe('guided')
     s = updateCompetency(s, 'c1', 'Computer basics', 'introduced')
     expect(s.progress.competencies.c1.level).toBe('guided')
+  })
+
+  it('resets all app-owned local data', () => {
+    let s = defaultState()
+    s.settings.name = 'Ada'
+    s.settings.onboardingComplete = true
+    s = setLessonStatus(s, 'l1', 'completed')
+    saveState(s)
+    localStorage.setItem('df-analytics-v1', '[]')
+    localStorage.setItem('unrelated-key', 'keep me')
+
+    const fresh = resetAllLocalData()
+    expect(fresh.settings.name).toBe('')
+    expect(fresh.settings.onboardingComplete).toBe(false)
+    expect(fresh.progress.lessons.l1).toBeUndefined()
+    expect(localStorage.getItem('digital-foundations-v1')).toBeNull()
+    expect(localStorage.getItem('df-analytics-v1')).toBeNull()
+    expect(localStorage.getItem('unrelated-key')).toBe('keep me')
   })
 })

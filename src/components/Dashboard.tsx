@@ -49,6 +49,7 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
             <button className="btn btn-secondary" onClick={onOpenAssessment}>Skills check</button>
             <button className="btn btn-secondary" onClick={onOpenGlossary}>Glossary</button>
             {allDone && <button className="btn btn-secondary" onClick={onOpenCertificate}>View certificate</button>}
+            <button className="btn btn-danger btn-small" onClick={onReset} title="Clear all progress, settings, and saved local data">Reset everything</button>
             <div className="progress-summary" aria-label={`Progress: ${completed} of ${total} lessons completed`}>
               <div className="progress-bar" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress">
                 <div className="progress-bar-fill" style={{ width: `${percent}%` }} />
@@ -148,9 +149,9 @@ export function Dashboard({ state, nextLessonId, onOpenLesson, onUpdateSettings,
           <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap'}}>
             <button className="btn btn-secondary" onClick={() => { const r = buildProgressReport(state); downloadText('digital-foundations-progress.json', JSON.stringify(r, null, 2)); track('export_json'); }}>Export progress (JSON)</button>
             <button className="btn btn-secondary" onClick={() => { const r = buildProgressReport(state); downloadText('digital-foundations-progress.csv', toCsv(r), 'text/csv'); track('export_csv'); }}>Export report (CSV)</button>
-            <button className="btn btn-danger" onClick={onReset}>Reset progress</button>
+            <button className="btn btn-danger" onClick={onReset}>Reset everything</button>
           </div>
-          <span className="muted small">Exports create a local progress report for you or an instructor/admin. Reset clears saved progress on this device.</span>
+          <span className="muted small">Exports create a local progress report for you or an instructor/admin. Reset clears all saved progress, settings, and local activity on this device.</span>
         </div>
       </section>
     </div>
